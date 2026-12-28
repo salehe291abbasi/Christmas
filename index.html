@@ -1,0 +1,92 @@
+<!doctype html><html lang="fa" dir="rtl"><head><meta charset="utf-8"><title>شبی که برات روشن کردم</title>
+<meta name="claude:search" content="An elegant Persian Christmas and New Year greeting for an adult friend. Each tap runs a line of poetic code that brings snow, soft music and a tree made of golden lights, then opens a letter.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link href="https://fonts.googleapis.com/css2?family=Marhey:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0}html,body{height:100%}
+:root{color-scheme:dark;--ink:#07131c;--sea:#12303a;--ivory:#f3ead8;--gold:#e8bd6a;--wine:#7c1f2d;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
+body{background:var(--ink);color:var(--ivory);font:400 18px/1.8 Marhey,Tahoma;display:grid;place-items:center;overflow:hidden}
+main{position:relative;width:min(100%,56.25vh);height:100%;overflow:hidden;background:linear-gradient(var(--ink) 35%,var(--sea))}
+canvas{position:absolute;inset:0;width:100%;height:100%}
+header{position:absolute;top:5%;left:24px;right:24px;text-align:center}
+h1{font:600 2.3rem/1.3 Marhey,Tahoma}
+#sub{color:var(--gold);font:600 1.9rem/1.5 Marhey,Tahoma;text-shadow:0 0 18px #e8bd6a66}
+#sub.in{animation:up 1.4s}
+#fog{touch-action:none;cursor:grab;transition:opacity 1.8s}
+#hint{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;text-align:center;pointer-events:none;transition:opacity .8s;text-shadow:0 2px 12px #07131c}
+#hint b{font:600 2.8rem/1.3 Marhey,Tahoma}
+#hint i{width:34px;height:34px;border-radius:50%;background:#fff8;box-shadow:0 0 24px #fff;animation:swipe 2s ease-in-out infinite alternate}@keyframes swipe{from{transform:translateX(70px)}to{transform:translateX(-70px)}}
+footer{position:absolute;bottom:22px;left:22px;right:22px;text-align:center}
+#code{font-size:.85rem;opacity:.7;min-height:4em;display:flex;flex-direction:column;justify-content:flex-end}
+#name{width:9em;background:none;border:0;border-bottom:1px solid var(--gold);color:var(--gold);text-align:center;font:inherit;font-size:1rem}
+button{margin-top:10px;width:100%;padding:11px;border-radius:40px;border:1px solid var(--gold);background:#07131ccc;color:var(--ivory);font:600 1rem Marhey,Tahoma;cursor:pointer}
+button:focus-visible{outline:3px solid var(--ivory)}
+#paper{position:absolute;inset:0;background:#07131ce6;padding:24px;overflow:auto;display:none}
+#paper.on{display:block;animation:up 1s}@keyframes up{from{opacity:0;transform:translateY(40px)}}
+article{background:var(--ivory);color:#2b2118;border-radius:4px;padding:26px 24px;font:400 1.3rem/1.75 Marhey,Tahoma;box-shadow:inset 0 0 0 6px var(--ivory),inset 0 0 0 7px var(--gold)}
+article p{margin-bottom:12px}
+#seal{width:52px;height:52px;border-radius:50%;background:var(--wine);color:var(--gold);display:grid;place-items:center;margin:0 auto;font-size:1.5rem}
+@media(prefers-reduced-motion:reduce){#paper.on,#sub.in,#hint i{animation:none}}
+#sub,#hint b{font-family:Marhey,Marhey;font-weight:400;line-height:2.3}#sub{font-size:1.5rem}#hint b{font-size:2.1rem}
+button{font-size:1.3rem}article{font-size:1.35rem}
+#sub,#hint b{font-weight:700;line-height:1.8}#sub{font-size:1.5rem}#hint b{font-size:2.2rem}
+body{font-size:15px}button{font-size:1.05rem;font-weight:500}article{font-size:1rem;line-height:2}
+</style></head><body><main>
+<canvas id="c" aria-hidden="true"></canvas>
+<header><p id="sub" aria-live="polite"></p></header>
+<footer><div id="code"></div><button id="go" hidden></button></footer>
+<canvas id="fog" tabindex="0" role="button" aria-label="بخار شيشه رو پاک کن"></canvas>
+<div id="hint"><b>يه نفر امشب<br>به يادت بوده</b><span>با انگشتت بخار شيشه رو پاک کن</span><i></i></div>
+<section id="paper"><article><p>رفيق جونمم،</p>
+<p>شايد زياد به زبون نيارم، ولی خيلی دوسِت دارم.</p>
+<p>تو همونی هستی که می‌شه کنارش خودِ خودم باشم؛ با حال خوب، با حال داغون، با حرف‌های بی‌سروته.</p>
+<p>مرسی که خنده‌هام رو بلندتر کردی و غصه‌هام رو سبک‌تر. مرسی که هستی.</p>
+<p>برای سال نوت دلِ آروم می‌خوام، خبرهای خوبی که يهو برسن و خنده‌هايی که اشکت رو دربيارن. قول بده چندتاشون رو کنار هم باشيم.</p>
+<p>هر جا که باشی، اينجا يه چراغ به اسم تو روشنه.</p>
+<p>کريسمس و سال نوت مبارک، عزيزِ دلم ❤️</p><div id="seal">✦</div></article>
+<button id="close">برگرد پيش چراغ‌هامون</button></section>
+</main>
+<audio id="intro" src="buble.mp3" preload="auto" loop></audio><audio id="outro" src="piano.mp3" preload="auto" loop></audio><script>
+const $=s=>document.querySelector(s),c=$('#c'),g=c.getContext('2d');
+let W,H,n=0,t0={};
+const size=()=>{const d=devicePixelRatio||1;W=c.clientWidth;H=c.clientHeight;c.width=W*d;c.height=H*d;g.setTransform(d,0,0,d,0,0)};size();onresize=size;
+const R=Math.random,snow=Array.from({length:140},()=>({x:R(),y:R(),r:R()*1.8+.4}));
+const tree=Array.from({length:520},(_,i)=>{const k=i/520;return{k,a:i*.33+R()*.5,j:R(),sx:R(),sy:R()}});
+const age=k=>t0[k]?Math.min((performance.now()-t0[k])/3500,1):0;
+const dot=(x,y,r,col,a)=>{g.globalAlpha=a;g.fillStyle=col;g.beginPath();g.arc(x,y,r,0,7);g.fill()};
+(function draw(ms){g.clearRect(0,0,W,H);
+const s=age('snow');for(const f of snow){f.y=(f.y+f.r*.0006)%1;dot(f.x*W+Math.sin(ms/1400+f.r*9)*8,f.y*H,f.r,'#f3ead8',.2+s*.6)}
+const tr=age('tree'),warm=age('warm');
+for(let i=0;i<22;i++){const x=(i*.381%1)*W+Math.sin(ms/3000+i)*12,y=H*(.35+(i*.617%1)*.45),r=10+i%5*7,a=(.55+.45*Math.sin(ms/900+i*2))*(1-tr*.8),l=g.createRadialGradient(x,y,0,x,y,r);l.addColorStop(0,i%4?'#ffc56e':'#ff7a5c');l.addColorStop(1,'transparent');dot(x,y,r,l,a*.7)}
+if(tr)for(const p of tree){const e=1-Math.pow(1-Math.max(0,Math.min(tr*1.7-(1-p.k)*.7,1)),3),rad=p.k*W*.34*(.75+.25*((p.k*6)%1))*(.6+.4*p.j),an=p.a+ms/4000,x=W/2+Math.cos(an)*rad,y=H*(.27+p.k*.45)+Math.sin(an)*rad*.18,front=.55+.45*Math.sin(an);
+const col=warm&&p.j>.88?['#ff6b5e','#8fd3ff','#fff4d0'][Math.floor(p.j*100)%3]:'#e8bd6a';
+dot(p.sx*W+(x-p.sx*W)*e,p.sy*H+(y-p.sy*H)*e,1+front*1.4,col,e*front*(.75+.25*Math.sin(ms/300+p.j*40)))}
+const st=age('star');if(st){g.shadowBlur=30;g.shadowColor='#ffd98a';g.globalAlpha=st;g.fillStyle='#fff0c4';g.font=`${30+Math.sin(ms/500)*2}px serif`;g.textAlign='center';g.fillText('✦',W/2,H*.27);g.shadowBlur=0}
+g.globalAlpha=1;requestAnimationFrame(draw)})(0);
+const intro=$('#intro'),outro=$('#outro');let onLetter=false;
+const sound=()=>{if(!onLetter&&intro.paused)intro.play().catch(()=>{})};
+sound();addEventListener('pointerdown',sound);addEventListener('pointerup',sound);addEventListener('keydown',sound);
+const steps=[['✨ چراغ خاطره‌هامون رو روشن کن','هر نور، يه روزی که گذرونديم.',()=>t0.tree=performance.now()],
+['🎨 به روزهامون رنگ بده','بعضی روزها رنگشون هيچ‌وقت نمی‌ره.',()=>t0.warm=performance.now()],
+['⭐ ستاره‌ات رو بذار اون بالا','و اين ستاره، آرزوی من برای تو.',()=>t0.star=performance.now()],
+['💌 يه چيزی ته دلم مونده…','بعضی حرف‌ها رو بايد آروم خوند.',()=>letter()]];
+const letter=()=>{onLetter=true;intro.pause();outro.play().catch(()=>{});$('#paper').classList.add('on')};
+const say=t=>{const s=$('#sub');s.classList.remove('in');s.offsetWidth;s.textContent=t;s.classList.add('in')};
+$('#go').onclick=()=>{if(n>=steps.length){letter();return}const[cmd,msg,run]=steps[n++];run();say(msg);
+$('#go').textContent=n<steps.length?steps[n][0]:'دوباره بخونش، مال خودته'};
+const fog=$('#fog'),f=fog.getContext('2d'),seen=new Set;let down=false,last,open=false;
+fog.width=W;fog.height=H;
+const gr=f.createLinearGradient(0,0,0,H);gr.addColorStop(0,'#5d7f8ff2');gr.addColorStop(1,'#2c4a57f2');f.fillStyle=gr;f.fillRect(0,0,W,H);
+for(let i=0;i<2500;i++){f.fillStyle=`rgba(235,248,255,${R()*.22})`;f.beginPath();f.arc(R()*W,R()*H,R()*2.2,0,7);f.fill()}
+function clear(){if(open)return;open=true;fog.style.opacity=$('#hint').style.opacity=0;fog.style.pointerEvents='none';setTimeout(()=>{fog.remove();$('#hint').remove()},1900);
+say('چند تا نور برات کنار گذاشتم.');$('#go').hidden=false;$('#go').textContent=steps[0][0]}
+const wipe=e=>{const b=fog.getBoundingClientRect(),x=(e.clientX-b.left)*W/b.width,y=(e.clientY-b.top)*H/b.height,p=last||[x,y];
+f.globalCompositeOperation='destination-out';f.strokeStyle='#000';f.lineWidth=70;f.lineCap='round';f.shadowBlur=20;f.shadowColor='#000';f.beginPath();f.moveTo(...p);f.lineTo(x+.1,y);f.stroke();last=[x,y];
+seen.add(Math.floor(x/W*6)+','+Math.floor(y/H*10));$('#hint').style.opacity=.15};
+t0.snow=performance.now();
+fog.onpointerdown=e=>{down=true;last=null;fog.setPointerCapture(e.pointerId);wipe(e)};
+fog.onpointermove=e=>down&&wipe(e);
+fog.onpointerup=()=>{down=false;sound();if(seen.size>=14)clear()};
+fog.onkeydown=e=>{if(e.key==='Enter'){sound();clear()}};
+$('#close').onclick=()=>$('#paper').classList.remove('on');
+</script></body></html>
